@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A beautiful modern Flappy Bird game with stunning visuals and smooth gameplay">
+    <title>Flappy Bird — Modern Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-wrapper">
+        <canvas id="gameCanvas"></canvas>
+        
+        <!-- Start Screen Overlay -->
+        <div id="start-screen" class="overlay">
+            <div class="overlay-content">
+                <h1 class="game-title">Flappy<span>Bird</span></h1>
+                <p class="subtitle">Modern Edition</p>
+                <div class="start-bird-anim">🐦</div>
+                <button id="start-btn" class="btn btn-primary">
+                    <span>▶</span> Play
+                </button>
+                <p class="hint">Press <kbd>Space</kbd> or <kbd>Click</kbd> to flap</p>
+            </div>
+        </div>
+
+        <!-- Game Over Overlay -->
+        <div id="gameover-screen" class="overlay hidden">
+            <div class="overlay-content">
+                <h2 class="gameover-title">Game Over</h2>
+                <div class="score-panel">
+                    <div class="score-row">
+                        <span class="score-label">Score</span>
+                        <span id="final-score" class="score-value">0</span>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="score-row">
+                        <span class="score-label">Best</span>
+                        <span id="best-score" class="score-value">0</span>
+                    </div>
+                </div>
+                <div id="new-best" class="new-best hidden">🏆 New Best!</div>
+                <button id="restart-btn" class="btn btn-primary">
+                    <span>↻</span> Play Again
+                </button>
+            </div>
+        </div>
+
+        <!-- HUD -->
+        <div id="hud">
+            <div id="score-display">0</div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

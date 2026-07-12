@@ -1,0 +1,291 @@
+/* ============================================
+   FLAPPY BIRD — MODERN EDITION
+   Premium Design System
+   ============================================ */
+
+:root {
+    --clr-bg: #0f0f1a;
+    --clr-primary: #f7b731;
+    --clr-primary-glow: rgba(247, 183, 49, 0.4);
+    --clr-accent: #fc5c65;
+    --clr-accent-glow: rgba(252, 92, 101, 0.35);
+    --clr-surface: rgba(255, 255, 255, 0.06);
+    --clr-surface-border: rgba(255, 255, 255, 0.1);
+    --clr-text: #f0f0f5;
+    --clr-text-muted: rgba(240, 240, 245, 0.5);
+    --font: 'Outfit', sans-serif;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: var(--font);
+    background: var(--clr-bg);
+    color: var(--clr-text);
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ---- Layout ---- */
+#game-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, #0d0d1a 0%, #1a1a2e 50%, #16213e 100%);
+}
+
+#gameCanvas {
+    display: block;
+    border-radius: var(--radius);
+    box-shadow:
+        0 0 60px rgba(247, 183, 49, 0.08),
+        0 20px 60px rgba(0, 0, 0, 0.5);
+    image-rendering: auto;
+}
+
+/* ---- Overlays ---- */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: rgba(15, 15, 26, 0.7);
+    animation: fadeIn 0.4s ease;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.overlay-content {
+    text-align: center;
+    padding: 48px 40px;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-surface-border);
+    border-radius: 24px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    max-width: 380px;
+    width: 90%;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---- Title ---- */
+.game-title {
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: var(--clr-text);
+    margin-bottom: 4px;
+}
+
+.game-title span {
+    background: linear-gradient(135deg, var(--clr-primary), #e67e22);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--clr-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 28px;
+}
+
+/* ---- Animated bird emoji ---- */
+.start-bird-anim {
+    font-size: 3.5rem;
+    animation: birdBounce 1.2s ease-in-out infinite;
+    margin-bottom: 28px;
+}
+
+@keyframes birdBounce {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50%      { transform: translateY(-14px) rotate(5deg); }
+}
+
+/* ---- Buttons ---- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font);
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 14px 36px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    outline: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--clr-primary), #e67e22);
+    color: #1a1a2e;
+    box-shadow: 0 8px 30px var(--clr-primary-glow);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 12px 40px var(--clr-primary-glow);
+}
+
+.btn-primary:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.hint {
+    margin-top: 20px;
+    font-size: 0.82rem;
+    color: var(--clr-text-muted);
+}
+
+kbd {
+    display: inline-block;
+    padding: 2px 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 6px;
+    font-family: var(--font);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* ---- Game Over ---- */
+.gameover-title {
+    font-size: 2.4rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--clr-accent), #e74c3c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 24px;
+}
+
+.score-panel {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius);
+    padding: 20px 28px;
+    margin-bottom: 20px;
+}
+
+.score-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+}
+
+.score-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--clr-text-muted);
+}
+
+.score-value {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--clr-primary);
+}
+
+.divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    margin: 8px 0;
+}
+
+.new-best {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--clr-primary);
+    margin-bottom: 16px;
+    animation: pulse 1s ease-in-out infinite;
+}
+
+.new-best.hidden {
+    display: none;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.7; transform: scale(1.08); }
+}
+
+/* ---- HUD ---- */
+#hud {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    pointer-events: none;
+}
+
+#score-display {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: white;
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(247, 183, 49, 0.3);
+    letter-spacing: 2px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#score-display.visible {
+    opacity: 1;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 500px) {
+    .overlay-content {
+        padding: 32px 24px;
+    }
+
+    .game-title {
+        font-size: 2.2rem;
+    }
+
+    .gameover-title {
+        font-size: 1.8rem;
+    }
+
+    #score-display {
+        font-size: 2.5rem;
+    }
+}
