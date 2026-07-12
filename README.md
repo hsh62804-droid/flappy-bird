@@ -30,7 +30,7 @@ Simply open `index.html` in your browser — no build tools or dependencies requ
 
 ```bash
 # Clone the repo
-git clone https://github.com/YOUR_USERNAME/flappy-bird.git
+git clone https://github.com/hsh62804-droid/flappy-bird.git
 
 # Open in browser
 start index.html
